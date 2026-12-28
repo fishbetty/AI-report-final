@@ -1,4 +1,5 @@
 # AI-report-final
+#11224213林巧芝11224216林品瑜
 # YOLOv5 口罩偵測 (Google Colab 實戰)
 
 本專案示範如何利用 **Google Colab** 的免費 GPU 資源，訓練 **YOLOv5** 模型來實現人臉口罩配戴偵測（辨識 `mask` 與 `no-mask`）。
