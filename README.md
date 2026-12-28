@@ -25,3 +25,14 @@ import os
 
 drive.mount('/content/drive')
 os.chdir("/content/drive/MyDrive/Colab Notebooks")
+
+
+###** 1. 掛載 Google 雲端硬碟**
+為了避免 Colab 連線中斷後資料遺失，先將工作目錄切換至 Google Drive：
+
+```python
+from google.colab import drive
+import os
+
+drive.mount('/content/drive')
+os.chdir("/content/drive/MyDrive/Colab Notebooks")
