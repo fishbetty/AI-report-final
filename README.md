@@ -25,3 +25,5 @@ import os
 
 drive.mount('/content/drive')
 os.chdir("/content/drive/MyDrive/Colab Notebooks")
+
+### 2. 匯入口罩資料集
