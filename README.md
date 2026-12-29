@@ -45,7 +45,7 @@ mask_dataset/
  ```
 
     
-##🚀 操作流程
+## 🚀 操作流程
 1. 掛載 Google Drive 並解壓縮資料集
 
 ```Python
@@ -75,3 +75,26 @@ with zipfile.ZipFile(zip_path, "r") as zip_ref:
 print("解壓縮成功！")
 print("資料集位置：", extract_path)
 ```
+
+
+2. 確認資料夾結構
+
+```Python
+import os
+
+root = "/content/mask_dataset"
+
+for current_path, dirs, files in os.walk(root):
+    level = current_path.replace(root, "").count(os.sep)
+
+    if level > 2:
+        dirs[:] = []
+        continue
+
+    indent = "    " * level
+    print(indent + os.path.basename(current_path) + "/")
+
+    for file in files[:5]:
+        print(indent + "    " + file)
+       ```
+       
