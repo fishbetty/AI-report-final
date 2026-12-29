@@ -98,3 +98,52 @@ for current_path, dirs, files in os.walk(root):
         print(indent + "    " + file)
        ```
        
+3. 讀取並檢查 data.yaml
+```Python
+import yaml
+
+yaml_path = "/content/mask_dataset/data.yaml"
+
+with open(yaml_path, "r", encoding="utf-8") as f:
+    data = yaml.safe_load(f)
+
+print("===== 資料集設定 =====")
+print("類別數量：", data["nc"])
+print("類別名稱：", data["names"])
+print("訓練資料：", data.get("train"))
+print("驗證資料：", data.get("val"))
+print("測試資料：", data.get("test"))
+```
+
+4. 檢查各切分資料數量
+```Python
+import glob
+import os
+
+root = "/content/mask_dataset"
+for split in ["train", "valid", "val", "test"]:
+    img_dir = os.path.join(root, split, "images")
+    lbl_dir = os.path.join(root, split, "labels")
+    if os.path.exists(img_dir):
+        imgs = glob.glob(os.path.join(img_dir, "*"))
+        lbls = glob.glob(os.path.join(lbl_dir, "*.txt")) if os.path.exists(lbl_dir) else []
+        print(f"{split}: images={len(imgs)}, labels={len(lbls)}")
+```
+5. 下載 YOLOv5 並開始訓練
+執行前請先於 Colab 上方選單確認 執行階段 → 變更執行階段類型 → 硬體加速器為 GPU（如 T4 GPU），並將 yolov5/models/yolov5s.yaml 的類別數修改為 nc: 3（與 data.yaml 一致）：
+```bash
+%cd /content
+!git clone [https://github.com/ultralytics/yolov5](https://github.com/ultralytics/yolov5)
+%cd /content/yolov5
+%pip install -qr requirements.txt
+
+!WANDB_MODE=disabled python3 train.py \
+  --img 640 \
+  --batch 16 \
+  --epochs 100 \
+  --data /content/mask_dataset/data.yaml \
+  --cfg models/yolov5s.yaml \
+  --weights yolov5s.pt \
+  --project /content/drive/MyDrive/runs/train \
+  --exist-ok
+  ```
