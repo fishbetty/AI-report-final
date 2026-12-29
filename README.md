@@ -42,7 +42,9 @@ mask_dataset/
 └── test/
     ├── images/
     └── labels/
-    ```
+ ```
+
+    
 ##🚀 操作流程
 1. 掛載 Google Drive 並解壓縮資料集
 
