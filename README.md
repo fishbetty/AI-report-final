@@ -1,6 +1,6 @@
 # AI-report-final：YOLOv5 口罩配戴偵測（Google Colab 實戰）
 
-**組員**：林巧芝（11224213）、林品妤（11224216）
+林巧芝11224213 林品妤11224216
 
 本專案使用 **Google Colab** 掛載 Google Drive，匯入 Roboflow 匯出的 YOLOv5 PyTorch 格式口罩資料集，完成資料解壓縮、目錄結構確認、`data.yaml` 品質檢查與資料數量統計，並接續進行 YOLOv5 模型訓練、驗證與推論展示。
 
