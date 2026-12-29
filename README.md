@@ -42,3 +42,33 @@ mask_dataset/
 └── test/
     ├── images/
     └── labels/
+##🚀 操作流程
+1. 掛載 Google Drive 並解壓縮資料集
+
+```Python
+import os
+import zipfile
+from google.colab import drive
+
+drive.mount('/content/drive')
+
+# Google Drive 中現有的口罩資料集
+zip_path = "/content/drive/MyDrive/Mask Detection.v3i.yolov5pytorch.zip"
+
+# 確認檔案是否存在
+if not os.path.exists(zip_path):
+    raise FileNotFoundError("找不到口罩資料集 ZIP")
+
+print("找到資料集！")
+
+# 建立解壓縮位置
+extract_path = "/content/mask_dataset"
+os.makedirs(extract_path, exist_ok=True)
+
+# 解壓縮
+with zipfile.ZipFile(zip_path, "r") as zip_ref:
+    zip_ref.extractall(extract_path)
+
+print("解壓縮成功！")
+print("資料集位置：", extract_path)
+```
