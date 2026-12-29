@@ -163,6 +163,9 @@ Plaintext
 ## 訓練曲線圖
   <img width="2400" height="1200" alt="image" src="https://github.com/user-attachments/assets/15d287f7-80b3-40a9-be60-18171d448cea" />
 
+## 混淆矩陣
+<img width="3000" height="2250" alt="image" src="https://github.com/user-attachments/assets/e2d51538-2c8b-452e-88e6-bba989b25a4f" />
+
 
 ## 實作結果
 <img width="794" height="578" alt="image" src="https://github.com/user-attachments/assets/9059c145-2d78-4810-921e-b797c3fe32eb" />
