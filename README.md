@@ -160,6 +160,8 @@ Plaintext
   --weights /content/drive/MyDrive/runs/train/exp/weights/best.pt \
   --source /content/mask_dataset/test/images
   ```
+  實作結果
+<img width="794" height="578" alt="image" src="https://github.com/user-attachments/assets/9059c145-2d78-4810-921e-b797c3fe32eb" />
 
 ##  📚 參考資料
 
