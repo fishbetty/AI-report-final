@@ -1,36 +1,44 @@
-# AI-report-final
-#11224213林巧芝11224216林品妤
-# YOLOv5 口罩偵測 (Google Colab 實戰)
+# AI-report-final：YOLOv5 口罩配戴偵測（Google Colab 實戰）
+
+**組員**：林巧芝（11224213）、林品妤（11224216）
+
+本專案使用 **Google Colab** 掛載 Google Drive，匯入 Roboflow 匯出的 YOLOv5 PyTorch 格式口罩資料集，完成資料解壓縮、目錄結構確認、`data.yaml` 品質檢查與資料數量統計，並接續進行 YOLOv5 模型訓練、驗證與推論展示。
+
+---
+
+## 📌 專案亮點與目標
+- **多類別口罩狀態辨識**：區分正確配戴（`with_mask`）、未配戴（`without_mask`）與配戴不當（`mask_weared_incorrect`）。
+- **端到端雲端工作流**：從 Google Drive 掛載、解壓縮、結構驗證到 `train.py` / `detect.py`，皆可在 Colab GPU 環境重現。
+- **結果可追溯**：保留訓練曲線圖、混淆矩陣與推論實作畫面，方便期末報告檢視模型收斂與誤判情形。
+
+---
+
+## 📁 專案檔案
+| 檔案名稱 | 說明 |
+| :--- | :--- |
+| `YOLOv5_Mask_Detection.ipynb` | Colab 資料匯入、檢查、訓練與推論筆記本 |
+| `README.md` | 專案說明文件與操作紀錄 |
 
 ---
 
 ## 🛠️ 環境準備
-
-1. 前往 [Google Colab](https://colab.research.google.com/) 建立新的筆記本（Notebook）。
-2. 設定 GPU 加速：
-   點選上方選單 **`執行階段` → `變更執行階段類型` → 硬體加速器選擇 `GPU`**。
+1. 前往 [Google Colab](https://colab.research.google.com/) 開啟或建立新的筆記本（Notebook）。
+2. 設定 GPU 加速：點選上方選單 **`執行階段` → `變更執行階段類型` → 硬體加速器選擇 `GPU`**（例如 Tesla T4），避免退回 CPU 導致訓練時間大幅拉長。
+3. 確認 Google Drive 中已放置壓縮檔 `Mask Detection.v3i.yolov5pytorch.zip`。
 
 ---
 
-# YOLOv5 口罩配戴偵測（Google Colab 實戰）
-
-本專案使用 **Google Colab** 掛載 Google Drive，匯入 Roboflow 匯出的 YOLOv5 PyTorch 格式口罩資料集，完成資料解壓縮、目錄結構確認、`data.yaml` 品質檢查與資料數量統計，並接續進行 YOLOv5 模型訓練與推論。
-
-## 📁 專案檔案
-* `YOLOv5_Mask_Detection.ipynb`：Colab 資料匯入、檢查、訓練與推論筆記本
-* `README.md`：專案說明文件
-
 ## 📊 資料集資訊
-* **來源壓縮檔**：`/content/drive/MyDrive/Mask Detection.v3i.yolov5pytorch.zip`
-* **解壓縮位置**：`/content/mask_dataset`
-* **類別數量（`nc`）**：`3`
-* **類別名稱（`names`）**：`['mask_weared_incorrect', 'with_mask', 'without_mask']`
-* **`data.yaml` 路徑設定**：
-  * `train`：`../train/images`
-  * `val`：`../valid/images`
-  * `test`：`../test/images`
+- **來源壓縮檔**：`/content/drive/MyDrive/Mask Detection.v3i.yolov5pytorch.zip`
+- **解壓縮位置**：`/content/mask_dataset`
+- **類別數量（`nc`）**：`3`
+- **類別名稱（`names`）**：`['mask_weared_incorrect', 'with_mask', 'without_mask']`
+- **`data.yaml` 路徑設定**：
+  - `train`：`../train/images`
+  - `val`：`../valid/images`
+  - `test`：`../test/images`
 
-## 🗂️ 資料夾結構
+### 🗂️ 資料夾結構
 ```text
 mask_dataset/
 ├── README.roboflow.txt
