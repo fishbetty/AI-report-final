@@ -14,7 +14,7 @@
 
 # YOLOv5 口罩配戴偵測（Google Colab 實戰）
 
-使用 **Google Colab** 掛載 Google Drive，匯入 Roboflow 匯出的 YOLOv5 PyTorch 格式口罩資料集，並完成解壓縮、目錄結構確認與 `data.yaml` 品質檢查。
+本專案使用 **Google Colab** 掛載 Google Drive，匯入 Roboflow 匯出的 YOLOv5 PyTorch 格式口罩資料集，完成資料解壓縮、目錄結構確認、`data.yaml` 品質檢查與資料數量統計，並接續進行 YOLOv5 模型訓練與推論。
 
 ## 📁 專案檔案
 * `YOLOv5_Mask_Detection.ipynb`：Colab 資料匯入、檢查、訓練與推論筆記本
@@ -25,7 +25,7 @@
 * **解壓縮位置**：`/content/mask_dataset`
 * **類別數量（`nc`）**：`3`
 * **類別名稱（`names`）**：`['mask_weared_incorrect', 'with_mask', 'without_mask']`
-* **設定路徑（`data.yaml`）**：
+* **`data.yaml` 路徑設定**：
   * `train`：`../train/images`
   * `val`：`../valid/images`
   * `test`：`../test/images`
@@ -42,32 +42,3 @@ mask_dataset/
 └── test/
     ├── images/
     └── labels/
-    ```
-
-
-
-🚀 操作流程
-1. 掛載 Google Drive 並解壓縮資料集
-
-
-```
-Python
-import os
-import zipfile
-from google.colab import drive
-
-drive.mount('/content/drive')
-
-zip_path = "/content/drive/MyDrive/Mask Detection.v3i.yolov5pytorch.zip"
-if not os.path.exists(zip_path):
-    raise FileNotFoundError("找不到口罩資料集 ZIP")
-
-extract_path = "/content/mask_dataset"
-os.makedirs(extract_path, exist_ok=True)
-
-with zipfile.ZipFile(zip_path, "r") as zip_ref:
-    zip_ref.extractall(extract_path)
-
-print("解壓縮成功！資料集位置：", extract_path)
-
-```
