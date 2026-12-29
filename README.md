@@ -160,7 +160,11 @@ Plaintext
   --weights /content/drive/MyDrive/runs/train/exp/weights/best.pt \
   --source /content/mask_dataset/test/images
   ```
-  實作結果
+## 訓練曲線圖
+  <img width="2400" height="1200" alt="image" src="https://github.com/user-attachments/assets/15d287f7-80b3-40a9-be60-18171d448cea" />
+
+
+## 實作結果
 <img width="794" height="578" alt="image" src="https://github.com/user-attachments/assets/9059c145-2d78-4810-921e-b797c3fe32eb" />
 
 ##  📚 參考資料
