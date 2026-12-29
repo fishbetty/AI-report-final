@@ -147,3 +147,20 @@ for split in ["train", "valid", "val", "test"]:
   --project /content/drive/MyDrive/runs/train \
   --exist-ok
   ```
+
+訓練完成後，最佳權重會儲存於：
+
+Plaintext
+/content/drive/MyDrive/runs/train/exp/weights/best.pt
+
+6. 模型推論
+```Bash
+%cd /content/yolov5
+!python3 detect.py \
+  --weights /content/drive/MyDrive/runs/train/exp/weights/best.pt \
+  --source /content/mask_dataset/test/images
+  ```
+
+##  📚 參考資料
+
+Colab训练YOLO v5实现口罩检测 - 析模界
